@@ -16,7 +16,8 @@ on:
         default: "eu-north-1"
 jobs:
   plan:
-    name: Plan infrastructure changes
+    name: Plan infrastructure changes - Dev
+    environment: dev
     runs-on: ubuntu-latest
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -53,9 +54,9 @@ jobs:
 
   apply:
     name: Apply reviewed plan
+    environment: dev
     runs-on: ubuntu-latest
     needs: plan
-    environment: terraform-apply
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
