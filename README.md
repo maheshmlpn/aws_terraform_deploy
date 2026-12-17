@@ -10,7 +10,7 @@ If Terraform reports that an action is denied by an SCP, use the policy ID in th
 # Github action setup
 1) we trying to have plan and apply as 2 steps and plan to be reviewed and then apply will manually do
 2) for doing we have dev and dev-apply as 2 env and secrets added to both.
-3) <img width="1499" height="807" alt="image" src="https://github.com/user-attachments/assets/f2d66cc2-f877-4d41-a3de-9247613275fd" />
+<img width="1499" height="807" alt="image" src="https://github.com/user-attachments/assets/f2d66cc2-f877-4d41-a3de-9247613275fd" />
 
 
 | Resource | Access | 
