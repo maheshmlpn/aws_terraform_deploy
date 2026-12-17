@@ -4,6 +4,5 @@ s3_bucket_prefixes = [
   "tfstate/",
   "delta-lake/",
   "raw/",
-  "gold/",
-  "silver/",
+  "tmp/",
 ]

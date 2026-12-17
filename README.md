@@ -7,7 +7,7 @@
 If Terraform reports that an action is denied by an SCP, use the policy ID in the error to find the SCP and review its attachments and conditions at the root, OU, and account levels. Make only the narrow policy change needed, then retry Terraform.
 4) Note if free account then probably will be allowed for your aws region only
 
-# Giitub action setup
+# Github action setup
 1) we trying to have plan and apply as 2 steps and plan to be reviewed and then apply will manually do
 2) for doing we have dev and dev-apply as 2 env and secrets added to both. 
 
