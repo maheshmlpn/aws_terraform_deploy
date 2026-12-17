@@ -7,7 +7,9 @@
 If Terraform reports that an action is denied by an SCP, use the policy ID in the error to find the SCP and review its attachments and conditions at the root, OU, and account levels. Make only the narrow policy change needed, then retry Terraform.
 4) Note if free account then probably will be allowed for your aws region only
 
-s3 bucket | AmazonS3FullAccess 
+| Resource | Access | 
+| --- | --- | 
+| s3 bucket | AmazonS3FullAccess |
 
 # Local setup
 
