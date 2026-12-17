@@ -15,37 +15,37 @@ In vs code install extension https://marketplace.visualstudio.com/items?itemName
 
 # Run locally
 
-'''bash
+```bash
 export AWS_ACCESS_KEY_ID=<ACCESS_KEY>
 export AWS_SECRET_ACCESS_KEY=<SECRET_ACCESS_KEY>
-'''
+```
 
 OR 
 
-'''powershell
+```powershell
 $env:AWS_ACCESS_KEY_ID = <ACCESS_KEY>
 $env:AWS_SECRET_ACCESS_KEY = <SECRET_ACCESS_KEY>
-'''
+```
 
 ## Terraform init (for setting up backend for state)
 
-'''powershell
+```powershell
 terraform init
-'''
+```
 ## Terraform validate
 
-'''powershell
+```powershell
 terraform validate -var-file="enviornments\dev\terraform.tfvars"
-'''
+```
 
 ## Terraform plan
 
-''' powershell
+``` powershell
 terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.plan"
-'''
+```
 
 ## Terraform apply
 
-'''powershell
+```powershell
 terraform apply "verify_tf.plan"
-'''
+```
