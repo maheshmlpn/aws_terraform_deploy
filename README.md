@@ -29,20 +29,51 @@ $env:AWS_ACCESS_KEY_ID = <ACCESS_KEY>
 $env:AWS_SECRET_ACCESS_KEY = <SECRET_ACCESS_KEY>
 ```
 
-## Terraform init (for setting up backend for state)
+## One-time state bootstrap
+
+The GitHub Actions workflow uses the managed bucket as its Terraform state
+backend at `tfstate/terraform.tfstate`. The bucket must exist before Terraform
+can initialize that backend. For the first deployment only, create the bucket
+using local state, then migrate that state to S3:
 
 ```powershell
-terraform init
+terraform init -backend=false
+terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.plan"
+terraform apply "verify_tf.plan"
+terraform init -migrate-state `
+  -backend-config="enviornments\dev\backend.hcl"
 ```
+
+Before bootstrapping, set the bucket name and region in
+`enviornments\dev\backend.hcl` to match `enviornments\dev\terraform.tfvars`.
+The first local apply creates that bucket; only then can Terraform migrate the
+state into it. Keep the workflow dispatch bucket and region inputs aligned with
+the backend file. The prefixes in `enviornments\dev\terraform.tfvars` are
+folder-like S3 key prefixes in this same bucket: `tfstate/`, `delta-lake/`,
+`raw/`, `gold/`, and `silver/`. Terraform writes the actual state object to
+`tfstate/terraform.tfstate`. S3 versioning is enabled, and Terraform prevents
+accidental deletion of the bucket while it holds state.
+
+## GitHub Actions deployment
+
+Add the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` repository secrets, then
+create a GitHub Environment named `terraform-apply` and configure required
+reviewers under **Settings > Environments**. The workflow publishes a readable
+plan summary and waits for environment approval before applying that exact
+saved plan. Restrict repository and workflow-run access appropriately because
+Terraform plans and state can contain sensitive values.
+
 ## Terraform validate
 
 ```powershell
-terraform validate -var-file="enviornments\dev\terraform.tfvars"
+terraform init -backend-config="enviornments\dev\backend.hcl"
+terraform validate
 ```
 
 ## Terraform plan
 
 ``` powershell
+terraform init -backend-config="enviornments\dev\backend.hcl"
 terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.plan"
 ```
 

@@ -9,8 +9,17 @@ variable "s3_bucket_region" {
     default     = "eu-west-1"
 }
 
-variable "s3_bucket_container" {
-    description = "The prefix/folder for the Delta Lake container."
-    type        = string
-    default     = "delta-lake/"
+variable "s3_bucket_prefixes" {
+    description = "S3 prefixes to create in the bucket."
+    type        = list(string)
+
+    validation {
+        condition = (
+            length(var.s3_bucket_prefixes) == length(distinct(var.s3_bucket_prefixes)) &&
+            alltrue([for prefix in var.s3_bucket_prefixes : trimspace(prefix) != "" && endswith(prefix, "/")]) &&
+            contains(var.s3_bucket_prefixes, "tfstate/") &&
+            contains(var.s3_bucket_prefixes, "delta-lake/")
+        )
+        error_message = "Prefixes must be unique, non-empty, end with '/', and include tfstate/ and delta-lake/."
+    }
 }
