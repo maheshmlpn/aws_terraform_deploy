@@ -19,6 +19,17 @@ If Terraform reports that an action is denied by an SCP, use the policy ID in th
 
 In vs code install extension https://marketplace.visualstudio.com/items?itemName=HashiCorp.terraform
 
+## Terraform modules
+
+The root configuration calls the reusable S3 module in `modules/s3`. S3
+configuration that should be consistent across deployments—bucket creation,
+versioning, encryption, public-access blocking, and prefixes—lives in that
+module. Set deployment-specific values such as the bucket name, region, and
+prefixes through the root variables and environment tfvars.
+
+Add future services such as ECR or EKS as separate modules under `modules/`,
+then call them from the root `main.tf`.
+
 # Run locally
 
 ```bash
