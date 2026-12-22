@@ -1,3 +1,5 @@
+####### S3 section  ##############
+
 variable "s3_bucket_name" {
     description = "The name of the S3 bucket to create."
     type        = string
@@ -23,3 +25,17 @@ variable "s3_bucket_prefixes" {
         error_message = "Prefixes must be unique, non-empty, end with '/', and include tfstate/ and delta-lake/."
     }
 }
+
+
+####### ECR section  ##############
+
+variable "ecr_name" {
+  description = "Name of ECR or elastic container registry"
+  type        = string
+}
+
+variable "ecr_mutabability" {
+  description = "ECR mutability"
+  type        = string
+}
+

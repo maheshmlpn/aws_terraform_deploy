@@ -6,3 +6,6 @@ s3_bucket_prefixes = [
   "raw/",
   "tmp/",
 ]
+
+ecr_name   = "mlpn-ecr-2026"
+ecr_mutabability = "MUTABLE"

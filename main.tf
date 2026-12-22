@@ -2,6 +2,8 @@ provider "aws" {
   region = var.s3_bucket_region
 }
 
+####### S3 section  ##############
+
 module "s3" {
   source          = "./modules/s3"
   bucket_name     = var.s3_bucket_name
@@ -36,4 +38,13 @@ moved {
 moved {
   from = aws_s3_object.delta_container
   to   = aws_s3_object.bucket_prefixes["delta-lake/"]
+}
+
+
+####### ECR section  ##############
+
+module "ecr" {
+  source          = "./modules/ecr"
+  ecr_name        = var.ecr_name 
+  ecr_mutabability =  var.ecr_mutabability
 }
