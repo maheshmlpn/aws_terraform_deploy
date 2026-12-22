@@ -16,6 +16,7 @@ If Terraform reports that an action is denied by an SCP, use the policy ID in th
 | Resource | Access | 
 | --- | --- | 
 | s3 bucket | AmazonS3FullAccess |
+| ecr | AmazonEC2ContainerRegistryFullAccess |
 
 # Local setup
 
