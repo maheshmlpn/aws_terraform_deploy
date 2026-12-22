@@ -100,3 +100,6 @@ terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.pla
 ```powershell
 terraform apply "verify_tf.plan"
 ```
+
+<img width="1495" height="295" alt="image" src="https://github.com/user-attachments/assets/166a4526-2a71-4d86-8850-341483fc28bc" />
+
