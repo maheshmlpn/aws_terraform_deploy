@@ -101,8 +101,12 @@ terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.pla
 terraform apply "verify_tf.plan"
 ```
 
+S3 Bucket
+
 <img width="1112" height="497" alt="image" src="https://github.com/user-attachments/assets/d1e12f86-8fdf-4ab8-99e6-a2a5f27b2e16" />
 
+
+ECR
 
 <img width="1495" height="295" alt="image" src="https://github.com/user-attachments/assets/166a4526-2a71-4d86-8850-341483fc28bc" />
 
