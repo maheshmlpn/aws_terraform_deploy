@@ -18,6 +18,13 @@ If Terraform reports that an action is denied by an SCP, use the policy ID in th
 | s3 bucket | AmazonS3FullAccess |
 | ecr | AmazonEC2ContainerRegistryFullAccess |
 | vpc | AmazonVPCFullAccess |
+| Databricks workspace role | Scoped IAM role and inline-policy management permissions |
+
+Workspace provisioning also needs the AWS Terraform identity to manage the
+Databricks cross-account IAM role and inline policy (for example, `iam:CreateRole`,
+`iam:PutRolePolicy`, and the corresponding read/tag/update/delete actions scoped
+to that role). The Databricks OAuth service principal separately needs
+account-level permissions to register the workspace resources.
 
 # Local setup
 
@@ -35,6 +42,9 @@ Set deployment-specific values, including the workspace name and globally
 unique root bucket name, through the root variables and environment tfvars.
 
 # Run locally
+
+# we not able to create workspace yet seems we need some configuration as free edition there is limitation and need aws account and some configuration. Will follow page and see later
+https://docs.databricks.com/aws/en/admin/workspace/create-uc-workspace
 
 ```bash
 export AWS_ACCESS_KEY_ID="<ACCESS_KEY>"
@@ -116,6 +126,8 @@ terraform init -backend-config="enviornments\dev\backend.hcl"
 terraform init -reconfigure -backend-config="enviornments\dev\backend.hcl" -upgrade
 
 terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.plan"
+
+terraform show -no-color "verify_tf.plan"
 ```
 
 ## Terraform apply
@@ -124,21 +136,17 @@ terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.pla
 terraform apply "verify_tf.plan"
 ```
 
-## Terraform destroy 
+## Terraform destroy
 
 Applying this configuration creates billable AWS resources, including a NAT
 Gateway and interface VPC endpoints, plus a Databricks workspace. Review the
-plan and AWS/Databricks pricing before applying. The workspace root bucket has
-`prevent_destroy` enabled to protect workspace data.
+plan and AWS/Databricks pricing before applying.
 
-```powershell
-terraform destroy -target=module.vpc
-```
-
-The targeted VPC destroy command is not sufficient once the workspace is
-created. Destroying the full deployment requires removing the Databricks
-workspace first and intentionally handling the protected root bucket after
-backing up or deleting its contents.
+Do not destroy only `module.vpc` while the Databricks workspace exists. Remove
+the workspace and its Databricks account registrations first. The workspace
+root bucket has `prevent_destroy` enabled; back up or intentionally delete its
+contents and remove that lifecycle guard before destroying the bucket and the
+rest of the deployment.
 
 ## unlock plan if stuck 
 

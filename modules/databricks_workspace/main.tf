@@ -83,6 +83,12 @@ resource "databricks_mws_storage_configurations" "this" {
   account_id                 = var.databricks_account_id
   storage_configuration_name = "${var.prefix}-storage"
   bucket_name                = aws_s3_bucket.root_storage.bucket
+
+  depends_on = [
+    aws_s3_bucket_policy.root_storage,
+    aws_s3_bucket_server_side_encryption_configuration.root_storage,
+    aws_s3_bucket_versioning.root_storage,
+  ]
 }
 
 resource "databricks_mws_networks" "this" {

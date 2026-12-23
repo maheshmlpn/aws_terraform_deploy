@@ -13,8 +13,8 @@ ecr_name         = "mlpn-ecr-2026"
 ecr_mutabability = "MUTABLE"
 
 ####### vpc section  ##############
-vpc_prefix     = "mlpn-dbx-dev"
-vpc_cidr_block = "10.4.0.0/16"
+vpc_prefix                  = "mlpn-dbx-dev"
+vpc_cidr_block              = "10.4.0.0/16"
 databricks_workspace_name   = "mlpn-dbx-dev"
 databricks_root_bucket_name = "mlpn-delta-lake-s3bucket-2026-dbx-root"
 tags = {
