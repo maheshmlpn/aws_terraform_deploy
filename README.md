@@ -124,7 +124,7 @@ terraform destroy -target=module.vpc
 
 Run this in **PowerShell**:
 ```powershell
-terraform force-unlock 069793ba-24c4-08ac-30eb-9217ca2f8744
+terraform force-unlock 2b6d2d68-5d4a-9db7-930c-b52ad6a8a9fd
 ```
 
 S3 Bucket
