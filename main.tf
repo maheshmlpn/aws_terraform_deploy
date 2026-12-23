@@ -3,13 +3,10 @@ provider "aws" {
 }
 
 provider "databricks" {
+  alias      = "mws"
+  host       = "https://accounts.cloud.databricks.com"
+  account_id = var.databricks_account_id
 }
-
-# provider "databricks" {
-#   alias      = "mws"
-#   host       = "https://databricks.com"
-#   account_id = var.databricks_account_id
-# }
 
 ####### S3 section  ##############
 
@@ -61,14 +58,14 @@ module "ecr" {
 
 ####### vpc section  ##############
 
-# module "vpc" {
-#   source                = "./modules/vpc"
-#   prefix                = var.vpc_prefix
-#   cidr_block            = var.vpc_cidr_block
-#   databricks_account_id = var.databricks_account_id
-#   tags                  = var.tags
+module "vpc" {
+  source                = "./modules/vpc"
+  prefix                = var.vpc_prefix
+  cidr_block            = var.vpc_cidr_block
+  databricks_account_id = var.databricks_account_id
+  tags                  = var.tags
 
-#   providers = {
-#     databricks.mws = databricks.mws
-#   }
-# }
+  providers = {
+    databricks.mws = databricks.mws
+  }
+}

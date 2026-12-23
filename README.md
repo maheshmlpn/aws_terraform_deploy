@@ -37,20 +37,33 @@ then call them from the root `main.tf`.
 # Run locally
 
 ```bash
-export AWS_ACCESS_KEY_ID=<ACCESS_KEY>
-export AWS_SECRET_ACCESS_KEY=<SECRET_ACCESS_KEY>
+export AWS_ACCESS_KEY_ID="<ACCESS_KEY>"
+export AWS_SECRET_ACCESS_KEY="<SECRET_ACCESS_KEY>"
 export AWS_REGION="eu-north-1"
-export TF_VAR_databricks_account_id=<your account id>
+export TF_VAR_databricks_account_id="<your account id>"
+export DATABRICKS_HOST="https://accounts.cloud.databricks.com"
+export DATABRICKS_ACCOUNT_ID="$TF_VAR_databricks_account_id"
+export DATABRICKS_CLIENT_ID="<Databricks account service-principal client ID>"
+export DATABRICKS_CLIENT_SECRET="<Databricks account service-principal OAuth secret>"
 ```
 
 OR 
 
 ```powershell
-$env:AWS_ACCESS_KEY_ID = <ACCESS_KEY>
-$env:AWS_SECRET_ACCESS_KEY = <SECRET_ACCESS_KEY>
+$env:AWS_ACCESS_KEY_ID = "<ACCESS_KEY>"
+$env:AWS_SECRET_ACCESS_KEY = "<SECRET_ACCESS_KEY>"
 $env:AWS_REGION = "eu-north-1"
 $env:TF_VAR_databricks_account_id="your account id"
+$env:DATABRICKS_HOST = "https://accounts.cloud.databricks.com"
+$env:DATABRICKS_ACCOUNT_ID = $env:TF_VAR_databricks_account_id
+$env:DATABRICKS_CLIENT_ID = "<Databricks account service-principal client ID>"
+$env:DATABRICKS_CLIENT_SECRET = "<Databricks account service-principal OAuth secret>"
 ```
+
+The Databricks service principal must have account-level permission to manage
+network configurations. AWS credentials and Databricks OAuth credentials are
+separate. Confirm the account and workspace plan supports customer-managed AWS
+networking before applying this VPC configuration.
 
 ## One-time state bootstrap
 
@@ -79,12 +92,14 @@ accidental deletion of the bucket while it holds state.
 
 ## GitHub Actions deployment
 
-Add the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` repository secrets, then
-create a GitHub Environment named `terraform-apply` and configure required
-reviewers under **Settings > Environments**. The workflow publishes a readable
-plan summary and waits for environment approval before applying that exact
-saved plan. Restrict repository and workflow-run access appropriately because
-Terraform plans and state can contain sensitive values.
+Add the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` repository secrets, plus
+`databricks_account_id`, `DATABRICKS_CLIENT_ID`, and
+`DATABRICKS_CLIENT_SECRET` to each target environment (`dev`, `uat`, and `prod`)
+and its matching `-apply` environment. Configure required reviewers on the
+`-apply` environments under **Settings > Environments**. The workflow publishes
+a readable plan summary and waits for environment approval before applying
+that exact saved plan. Restrict repository and workflow-run access
+appropriately because Terraform plans and state can contain sensitive values.
 
 ## Terraform validate
 
