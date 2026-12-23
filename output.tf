@@ -47,18 +47,20 @@ output "ecr_repository_url" {
   value       = module.ecr.ecr_repository_url
 }
 
-output "databricks_workspace_id" {
-  description = "ID of the created Databricks workspace"
-  value       = module.databricks_workspace.workspace_id
-}
+####### databricks workspace section  ##############
 
-output "databricks_workspace_url" {
-  description = "URL of the created Databricks workspace"
-  value       = module.databricks_workspace.workspace_url
-}
+# output "databricks_workspace_id" {
+#   description = "ID of the created Databricks workspace"
+#   value       = module.databricks_workspace.workspace_id
+# }
 
-output "databricks_root_bucket_name" {
-  description = "S3 bucket used for the Databricks workspace root storage"
-  value       = module.databricks_workspace.root_bucket_name
-}
+# output "databricks_workspace_url" {
+#   description = "URL of the created Databricks workspace"
+#   value       = module.databricks_workspace.workspace_url
+# }
+
+# output "databricks_root_bucket_name" {
+#   description = "S3 bucket used for the Databricks workspace root storage"
+#   value       = module.databricks_workspace.root_bucket_name
+# }
 

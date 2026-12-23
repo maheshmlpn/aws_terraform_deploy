@@ -43,7 +43,7 @@ unique root bucket name, through the root variables and environment tfvars.
 
 # Run locally
 
-# we not able to create workspace yet seems we need some configuration as free edition there is limitation and need aws account and some configuration. Will follow page and see later
+## Note:  we not able to create workspace. Tried and checked manually as well. There is paid plan to be taken in AWS. they stopped databricks free trial
 https://docs.databricks.com/aws/en/admin/workspace/create-uc-workspace
 
 ```bash

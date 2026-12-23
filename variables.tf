@@ -39,38 +39,40 @@ variable "ecr_mutabability" {
   type        = string
 }
 
-####### vpc for databricks  ##############
+# ####### vpc for databricks  ##############
 
-variable "vpc_prefix" {
-  description = "Prefix used for naming VPC and Databricks network resources"
-  type        = string
-}
+# variable "vpc_prefix" {
+#   description = "Prefix used for naming VPC and Databricks network resources"
+#   type        = string
+# }
 
-variable "vpc_cidr_block" {
-  description = "CIDR block for the VPC (e.g., 10.4.0.0/16)"
-  type        = string
-}
+# variable "vpc_cidr_block" {
+#   description = "CIDR block for the VPC (e.g., 10.4.0.0/16)"
+#   type        = string
+# }
 
-variable "databricks_account_id" {
-  description = "Databricks Account ID for registering the network configuration"
-  type        = string
-  sensitive   = true
-}
+# variable "databricks_account_id" {
+#   description = "Databricks Account ID for registering the network configuration"
+#   type        = string
+#   sensitive   = true
+# }
 
-variable "tags" {
-  description = "Map of tags to apply to all AWS resources"
-  type        = map(string)
-  default     = {}
-}
+# variable "tags" {
+#   description = "Map of tags to apply to all AWS resources"
+#   type        = map(string)
+#   default     = {}
+# }
 
-variable "databricks_workspace_name" {
-  description = "Name of the AWS Databricks workspace to create"
-  type        = string
-}
+# ######### Databricks workspace section ######
 
-variable "databricks_root_bucket_name" {
-  description = "Globally unique S3 bucket name for the Databricks workspace root storage"
-  type        = string
-}
+# variable "databricks_workspace_name" {
+#   description = "Name of the AWS Databricks workspace to create"
+#   type        = string
+# }
+
+# variable "databricks_root_bucket_name" {
+#   description = "Globally unique S3 bucket name for the Databricks workspace root storage"
+#   type        = string
+# }
 
 
