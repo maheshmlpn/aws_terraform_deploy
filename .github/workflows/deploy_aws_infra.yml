@@ -36,6 +36,7 @@ jobs:
     env:
       TF_VAR_s3_bucket_name: ${{ inputs.s3_bucket_name }}
       TF_VAR_s3_bucket_region: ${{ inputs.s3_bucket_region }}
+      TF_VAR_databricks_account_id: ${{ secrets.databricks_account_id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -72,6 +73,7 @@ jobs:
     env:
       TF_VAR_s3_bucket_name: ${{ inputs.s3_bucket_name }}
       TF_VAR_s3_bucket_region: ${{ inputs.s3_bucket_region }}
+      TF_VAR_databricks_account_id: ${{ secrets.databricks_account_id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
