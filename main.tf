@@ -5,7 +5,7 @@ provider "aws" {
 provider "databricks" {
   alias      = "mws"
   host       = "https://accounts.cloud.databricks.com"
-  account_id = var.databricks_account_id
+  # account_id = var.databricks_account_id
   auth_type  = "oauth-m2m"
 }
 
@@ -57,30 +57,30 @@ module "ecr" {
 }
 
 
-####### vpc section  ##############
+# ####### vpc section  ##############
 
-module "vpc" {
-  source     = "./modules/vpc"
-  prefix     = var.vpc_prefix
-  cidr_block = var.vpc_cidr_block
-  tags       = var.tags
-}
+# module "vpc" {
+#   source     = "./modules/vpc"
+#   prefix     = var.vpc_prefix
+#   cidr_block = var.vpc_cidr_block
+#   tags       = var.tags
+# }
 
-module "databricks_workspace" {
-  source = "./modules/databricks_workspace"
+# module "databricks_workspace" {
+#   source = "./modules/databricks_workspace"
 
-  prefix                = var.vpc_prefix
-  workspace_name        = var.databricks_workspace_name
-  root_bucket_name      = var.databricks_root_bucket_name
-  databricks_account_id = var.databricks_account_id
-  aws_region            = var.s3_bucket_region
-  vpc_id                = module.vpc.vpc_id
-  private_subnet_ids    = module.vpc.private_subnet_ids
-  security_group_ids    = [module.vpc.security_group_id]
-  tags                  = var.tags
+#   prefix                = var.vpc_prefix
+#   workspace_name        = var.databricks_workspace_name
+#   root_bucket_name      = var.databricks_root_bucket_name
+#   databricks_account_id = var.databricks_account_id
+#   aws_region            = var.s3_bucket_region
+#   vpc_id                = module.vpc.vpc_id
+#   private_subnet_ids    = module.vpc.private_subnet_ids
+#   security_group_ids    = [module.vpc.security_group_id]
+#   tags                  = var.tags
 
-  providers = {
-    aws            = aws
-    databricks.mws = databricks.mws
-  }
-}
+#   providers = {
+#     aws            = aws
+#     databricks.mws = databricks.mws
+#   }
+# }
