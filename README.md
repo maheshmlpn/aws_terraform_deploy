@@ -17,6 +17,7 @@ If Terraform reports that an action is denied by an SCP, use the policy ID in th
 | --- | --- | 
 | s3 bucket | AmazonS3FullAccess |
 | ecr | AmazonEC2ContainerRegistryFullAccess |
+| vpc | AmazonVPCFullAccess |
 
 # Local setup
 
@@ -38,6 +39,8 @@ then call them from the root `main.tf`.
 ```bash
 export AWS_ACCESS_KEY_ID=<ACCESS_KEY>
 export AWS_SECRET_ACCESS_KEY=<SECRET_ACCESS_KEY>
+export AWS_REGION="eu-north-1"
+export TF_VAR_databricks_account_id=<your account id>
 ```
 
 OR 
@@ -45,6 +48,8 @@ OR
 ```powershell
 $env:AWS_ACCESS_KEY_ID = <ACCESS_KEY>
 $env:AWS_SECRET_ACCESS_KEY = <SECRET_ACCESS_KEY>
+$env:AWS_REGION = "eu-north-1"
+$env:TF_VAR_databricks_account_id="your account id"
 ```
 
 ## One-time state bootstrap
@@ -92,6 +97,9 @@ terraform validate
 
 ``` powershell
 terraform init -backend-config="enviornments\dev\backend.hcl"
+
+terraform init -reconfigure -backend-config="enviornments\dev\backend.hcl" -upgrade
+
 terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.plan"
 ```
 
@@ -99,4 +107,15 @@ terraform plan -var-file="enviornments\dev\terraform.tfvars" -out="verify_tf.pla
 
 ```powershell
 terraform apply "verify_tf.plan"
+```
+
+## Terraform destroy 
+
+Creating the VPC itself is completely free, but your specific Terraform code includes a NAT Gateway and two Interface VPC Endpoints that incur 
+fixed hourly costs
+
+So once tested will delete it
+
+```powershell
+terraform destroy -target=module.vpc
 ```

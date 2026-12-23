@@ -2,6 +2,15 @@ provider "aws" {
   region = var.s3_bucket_region
 }
 
+provider "databricks" {
+}
+
+provider "databricks" {
+  alias      = "mws"
+  host       = "https://databricks.com"
+  account_id = var.databricks_account_id
+}
+
 ####### S3 section  ##############
 
 module "s3" {
@@ -44,7 +53,22 @@ moved {
 ####### ECR section  ##############
 
 module "ecr" {
-  source          = "./modules/ecr"
-  ecr_name        = var.ecr_name 
-  ecr_mutabability =  var.ecr_mutabability
+  source           = "./modules/ecr"
+  ecr_name         = var.ecr_name
+  ecr_mutabability = var.ecr_mutabability
+}
+
+
+####### vpc section  ##############
+
+module "vpc" {
+  source                = "./modules/vpc"
+  prefix                = var.vpc_prefix
+  cidr_block            = var.vpc_cidr_block
+  databricks_account_id = var.databricks_account_id
+  tags                  = var.tags
+
+  providers = {
+    databricks.mws = databricks.mws
+  }
 }

@@ -10,5 +10,5 @@ variable "ecr_mutabability" {
   validation {
     condition     = contains(["MUTABLE", "IMMUTABLE", "IMMUTABLE_WITH_EXCLUSION", "MUTABLE_WITH_EXCLUSION"], var.ecr_mutabability)
     error_message = "Valid values for var: ecr_mutabability are (MUTABLE, IMMUTABLE, IMMUTABLE_WITH_EXCLUSION or MUTABLE_WITH_EXCLUSION)."
-  } 
+  }
 }
