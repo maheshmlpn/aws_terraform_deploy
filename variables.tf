@@ -63,4 +63,14 @@ variable "tags" {
   default     = {}
 }
 
+variable "databricks_workspace_name" {
+  description = "Name of the AWS Databricks workspace to create"
+  type        = string
+}
+
+variable "databricks_root_bucket_name" {
+  description = "Globally unique S3 bucket name for the Databricks workspace root storage"
+  type        = string
+}
+
 

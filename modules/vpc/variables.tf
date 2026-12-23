@@ -8,12 +8,6 @@ variable "cidr_block" {
   type        = string
 }
 
-variable "databricks_account_id" {
-  description = "Databricks Account ID for registering the network configuration"
-  type        = string
-  sensitive   = true
-}
-
 variable "tags" {
   description = "Map of tags to apply to all AWS resources"
   type        = map(string)

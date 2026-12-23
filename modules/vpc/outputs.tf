@@ -18,11 +18,6 @@ output "security_group_id" {
   value       = module.vpc.default_security_group_id
 }
 
-output "databricks_network_id" {
-  description = "Databricks MWS network_id required to create a databricks_mws_workspaces resource"
-  value       = databricks_mws_networks.this.network_id
-}
-
 output "s3_vpc_endpoint_id" {
   description = "ID of the S3 VPC Endpoint (useful for restricting S3 bucket policies to this VPC)"
   value       = module.vpc_endpoints.endpoints["s3"].id

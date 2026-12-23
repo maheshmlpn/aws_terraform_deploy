@@ -7,10 +7,5 @@ terraform {
       version = ">= 6.44"
     }
 
-    databricks = {
-      source                = "databricks/databricks"
-      version               = "~> 1.0"
-      configuration_aliases = [databricks.mws]
-    }
   }
 }

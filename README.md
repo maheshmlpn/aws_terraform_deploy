@@ -25,14 +25,14 @@ In vs code install extension https://marketplace.visualstudio.com/items?itemName
 
 ## Terraform modules
 
-The root configuration calls the reusable S3 module in `modules/s3`. S3
-configuration that should be consistent across deployments—bucket creation,
-versioning, encryption, public-access blocking, and prefixes—lives in that
-module. Set deployment-specific values such as the bucket name, region, and
-prefixes through the root variables and environment tfvars.
+The root configuration calls reusable modules for S3, ECR, VPC networking, and
+Databricks workspace provisioning. The `modules/databricks_workspace` module
+creates the AWS cross-account role and root storage bucket, registers the
+credentials, storage, and VPC configurations with the Databricks account, and
+creates the workspace. It consumes VPC outputs from `modules/vpc`.
 
-Add future services such as ECR or EKS as separate modules under `modules/`,
-then call them from the root `main.tf`.
+Set deployment-specific values, including the workspace name and globally
+unique root bucket name, through the root variables and environment tfvars.
 
 # Run locally
 
@@ -126,14 +126,19 @@ terraform apply "verify_tf.plan"
 
 ## Terraform destroy 
 
-Creating the VPC itself is completely free, but your specific Terraform code includes a NAT Gateway and two Interface VPC Endpoints that incur 
-fixed hourly costs
-
-So once tested will delete it
+Applying this configuration creates billable AWS resources, including a NAT
+Gateway and interface VPC endpoints, plus a Databricks workspace. Review the
+plan and AWS/Databricks pricing before applying. The workspace root bucket has
+`prevent_destroy` enabled to protect workspace data.
 
 ```powershell
 terraform destroy -target=module.vpc
 ```
+
+The targeted VPC destroy command is not sufficient once the workspace is
+created. Destroying the full deployment requires removing the Databricks
+workspace first and intentionally handling the protected root bucket after
+backing up or deleting its contents.
 
 ## unlock plan if stuck 
 
