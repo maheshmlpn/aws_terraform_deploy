@@ -120,6 +120,12 @@ So once tested will delete it
 terraform destroy -target=module.vpc
 ```
 
+## unlock plan if stuck 
+
+Run this in **PowerShell**:
+```powershell
+terraform force-unlock 069793ba-24c4-08ac-30eb-9217ca2f8744
+```
 
 S3 Bucket
 
