@@ -9,7 +9,7 @@ resource "aws_iam_role" "cluster" {
     Statement = [{
       Action    = ["sts:AssumeRole", "sts:TagSession"]
       Effect    = "Allow"
-      Principal = { Service = format("%s.%s", "ec2", "amazonaws.com") }
+      Principal = { Service = format("%s.%s", "eks", "amazonaws.com") }
     }]
   })
 
