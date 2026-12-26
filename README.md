@@ -18,7 +18,9 @@ If Terraform reports that an action is denied by an SCP, use the policy ID in th
 | s3 bucket | AmazonS3FullAccess |
 | ecr | AmazonEC2ContainerRegistryFullAccess |
 | vpc | AmazonVPCFullAccess |
+| EKS | IAMFullAccess (though custome policy needed to have limited scope. There are many IAM errors and given access based on error message rather all permissions) |
 | Databricks workspace role | Scoped IAM role and inline-policy management permissions |
+
 
 Workspace provisioning also needs the AWS Terraform identity to manage the
 Databricks cross-account IAM role and inline policy (for example, `iam:CreateRole`,

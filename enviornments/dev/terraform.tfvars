@@ -21,3 +21,11 @@ tags = {
   Environment = "dev"
   Project     = "AWS-Databricks-Terraform"
 }
+
+####### EKS section  ##############
+
+cluster_name = "mlpn-eks-aws-cluster"
+vpc_id = "vpc-0bdbcc673321942c7"
+subnet_ids         = ["subnet-0ed7c526d8d01cd2b", "subnet-0996e25a8164c9eea"]
+# Using free available cluster
+instance_types     = ["c7i-flex.large"]
