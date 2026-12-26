@@ -170,3 +170,8 @@ VPC
 
 <img width="1502" height="702" alt="image" src="https://github.com/user-attachments/assets/5fc88b2d-5893-4b97-bf02-3603d0c769ab" />
 
+EKS
+
+<img width="1845" height="331" alt="image" src="https://github.com/user-attachments/assets/7d8dd564-f265-424b-aa40-6e2e844ee2be" />
+
+
