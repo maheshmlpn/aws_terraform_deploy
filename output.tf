@@ -25,27 +25,27 @@ output "delta_lake_s3a_uri" {
   value       = module.s3.delta_lake_s3a_uri
 }
 
-####### ECR section  ##############
+# ####### ECR section  ##############
 
-output "ecr_name" {
-  description = "Name of ECR or elastic container registry"
-  value       = module.ecr.ecr_name
-}
+# output "ecr_name" {
+#   description = "Name of ECR or elastic container registry"
+#   value       = module.ecr.ecr_name
+# }
 
-output "ecr_arn" {
-  description = "The ARN of the ecr (useful for IAM policies)"
-  value       = module.ecr.ecr_arn
-}
+# output "ecr_arn" {
+#   description = "The ARN of the ecr (useful for IAM policies)"
+#   value       = module.ecr.ecr_arn
+# }
 
-output "ecr_registry_id" {
-  description = "registry id of the ecr"
-  value       = module.ecr.ecr_registry_id
-}
+# output "ecr_registry_id" {
+#   description = "registry id of the ecr"
+#   value       = module.ecr.ecr_registry_id
+# }
 
-output "ecr_repository_url" {
-  description = "repository url of the ecr"
-  value       = module.ecr.ecr_repository_url
-}
+# output "ecr_repository_url" {
+#   description = "repository url of the ecr"
+#   value       = module.ecr.ecr_repository_url
+# }
 
 ####### databricks workspace section  ##############
 
@@ -64,29 +64,29 @@ output "ecr_repository_url" {
 #   value       = module.databricks_workspace.root_bucket_name
 # }
 
-####### EKS section  ##############
+# ####### EKS section  ##############
 
-output "cluster_name" {
-  description = "The name of the EKS cluster"
-  value       =  module.eks.cluster_name
-}
+# output "cluster_name" {
+#   description = "The name of the EKS cluster"
+#   value       =  module.eks.cluster_name
+# }
 
-output "cluster_endpoint" {
-  description = "Endpoint for your Kubernetes API server"
-  value       = module.eks.cluster_endpoint
-}
+# output "cluster_endpoint" {
+#   description = "Endpoint for your Kubernetes API server"
+#   value       = module.eks.cluster_endpoint
+# }
 
-output "cluster_certificate_authority_data" {
-  description = "Base64 encoded certificate data required to communicate with the cluster"
-  value       = module.eks.cluster_certificate_authority_data
-}
+# output "cluster_certificate_authority_data" {
+#   description = "Base64 encoded certificate data required to communicate with the cluster"
+#   value       = module.eks.cluster_certificate_authority_data
+# }
 
-output "cluster_security_group_id" {
-  description = "Cluster security group created by EKS"
-  value       = module.eks.cluster_security_group_id
-}
+# output "cluster_security_group_id" {
+#   description = "Cluster security group created by EKS"
+#   value       = module.eks.cluster_security_group_id
+# }
 
-output "oidc_issuer_url" {
-  description = "The URL on the EKS cluster for the OpenID Connect identity provider"
-  value       = module.eks.oidc_issuer_url
-}
+# output "oidc_issuer_url" {
+#   description = "The URL on the EKS cluster for the OpenID Connect identity provider"
+#   value       = module.eks.oidc_issuer_url
+# }
